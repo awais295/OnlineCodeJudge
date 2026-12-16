@@ -8,8 +8,6 @@ A web-based Online Code Judge built with Django, Docker, PostgreSQL, Redis, and 
 
 \## Features
 
-
-
 \- User authentication and role-based access.
 
 \- Programming problem management.
@@ -29,7 +27,6 @@ A web-based Online Code Judge built with Django, Docker, PostgreSQL, Redis, and 
 
 
 \## Technology Stack
-
 
 
 | Component | Technology |
@@ -67,9 +64,7 @@ A web-based Online Code Judge built with Django, Docker, PostgreSQL, Redis, and 
 \## Installation
 
 
-
 \### 1. Clone the repository
-
 
 
 ```bash
@@ -85,13 +80,10 @@ cd OnlineCodeJudge
 \### 2. Configure environment variables
 
 
-
 Create a `.env` file using `.env.example` as a template.
 
 
-
 On Windows CMD:
-
 
 
 ```cmd
@@ -105,9 +97,7 @@ copy .env.example .env
 Update the environment values if required.
 
 
-
 \### 3. Build and start the project
-
 
 
 ```bash
@@ -180,8 +170,6 @@ docker compose logs -f worker
 
 ```
 
-
-
 Run automated tests:
 
 
@@ -192,11 +180,7 @@ docker compose exec web python manage.py test
 
 ```
 
-
-
 Stop the application:
-
-
 
 ```bash
 
@@ -204,15 +188,9 @@ docker compose down
 
 ```
 
-
-
 \## Supported Verdicts
 
-
-
 The judge currently supports verdicts including:
-
-
 
 \- Accepted
 
@@ -226,15 +204,9 @@ The judge currently supports verdicts including:
 
 \- Internal Error
 
-
-
 \## Project Purpose
 
-
-
 This project was developed as an academic assignment to demonstrate web development, database integration, asynchronous task processing, and automated code evaluation using Docker.
-
-
 
 \## Repository
 
