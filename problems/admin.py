@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from .models import Problem, TestCase
 
@@ -26,6 +25,9 @@ class ProblemAdmin(admin.ModelAdmin):
     inlines = [TestCaseInline]
 
     readonly_fields = ("created_at", "updated_at")
+
+    ordering = ("-created_at",)
+    date_hierarchy = "created_at"
 
     def save_model(self, request, obj, form, change):
         if not obj.created_by_id:
