@@ -25,7 +25,7 @@ class SubmissionAdmin(admin.ModelAdmin):
         "user__username",
         "problem__title",
     )
-
+ 
     readonly_fields = (
         "submitted_at",
         "execution_time",
