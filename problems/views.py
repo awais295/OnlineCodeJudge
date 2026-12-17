@@ -3,6 +3,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.utils.text import slugify
 from django.db import transaction
+from django.core.paginator import Paginator
 
 from .models import Problem
 from .forms import ProblemForm, TestCaseFormSet
@@ -12,10 +13,15 @@ from accounts.decorators import role_required
 def problem_list(request):
     problems = Problem.objects.filter(
         is_published=True
-    ).order_by("created_at")
+    ).order_by("-created_at")
+
+    paginator = Paginator(problems, 10)
+    page_number = request.GET.get("page")
+    page_obj = paginator.get_page(page_number)
 
     return render(request, "problems/problem_list.html", {
-        "problems": problems
+        "problems": page_obj,
+        "page_obj": page_obj
     })
 
 
