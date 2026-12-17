@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from .models import Submission
 
@@ -25,9 +24,11 @@ class SubmissionAdmin(admin.ModelAdmin):
         "user__username",
         "problem__title",
     )
- 
+
     readonly_fields = (
         "submitted_at",
         "execution_time",
         "memory_used",
     )
+
+    ordering = ("-submitted_at",)
