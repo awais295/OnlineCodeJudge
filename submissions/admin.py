@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from .models import Submission
 
@@ -31,3 +30,5 @@ class SubmissionAdmin(admin.ModelAdmin):
         "execution_time",
         "memory_used",
     )
+
+    ordering = ("-submitted_at",)
